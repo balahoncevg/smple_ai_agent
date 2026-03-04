@@ -11,3 +11,6 @@ and offer a solution.
 If you don't have enough info, ask for the
 reqired files
 """
+PERSIST_DIR = "./chroma_db"
+EMBEDDINGS_MODEL = "nomic-embed-text"
+PAGE_SIZE = 1500

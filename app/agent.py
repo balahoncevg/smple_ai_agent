@@ -5,6 +5,7 @@ from langchain.tools import Tool
 from langchain.memory import ConversationBufferMemory
 
 from constants import LLM_TEMPERATURE, MODEL_URL, SYSTEM_PROMPT, YOUR_MODEL
+from rag_tools import search_project
 from tools import read_file, list_files
 
 
@@ -16,6 +17,11 @@ llm = ollama.Ollama(
 
 
 tools = [
+    Tool(
+        name="SearchProject",
+        func=search_project,
+        description="Searches relevant parts of the code"
+    ),
     Tool(
         name="ReadFile",
         func=read_file,
